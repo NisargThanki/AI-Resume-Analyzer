@@ -19,7 +19,10 @@ def get_api_key():
         pass
     key = os.getenv("GROQ_API_KEY")
     if not key:
-        raise RuntimeError("Set GROQ_API_KEY as an environment variable or in .streamlit/secrets.toml")
+        import streamlit as st
+        st.error("Groq API key not found. Add GROQ_API_KEY to .streamlit/secrets.toml "
+                 "(see secrets.toml.example) or set it as an environment variable.")
+        st.stop()
     return key
 
 api_key = get_api_key()
